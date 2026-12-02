@@ -1,7 +1,30 @@
 <section class="section work-projects">
   <div class="section__title">Projects at Amazon</div>
   <div class="section__content">
-    {% for project in site.data.work-projects %}
+    <!-- Highlight projects (those with a `card` number) as stat cards. -->
+    {% assign cards = site.data.work-projects | where_exp: "p", "p.card" | sort: "card" %}
+    <div class="work-cards">
+      {% for project in cards %}
+      <article class="work-card work-card--{{project.card}}">
+        <div>
+          <div class="work-card__meta">{{project.team}} &middot; {{project.time}}</div>
+          <div class="work-card__stat">{{project.stat}}<small>{{project.stat_label}}</small></div>
+        </div>
+        <div>
+          <h3 class="work-card__name">{{project.name}}</h3>
+          <p>{{project.summary}}</p>
+          <div class="work-card__tags">
+            {% for item in project.used limit: 3 %}<span>{{item.thing}}</span>{% endfor %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- Everything else keeps the original text-card list. -->
+    <div class="more-label">More from Amazon</div>
+    {% assign rest = site.data.work-projects | where_exp: "p", "p.card == nil" %}
+    {% for project in rest %}
     <div class="project">
       <div class="project__name">
         {% if project.url %}

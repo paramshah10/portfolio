@@ -27,5 +27,14 @@
       <strong>When I'm not in front of a computer screen</strong>, I'm probably playing soccer, hiking, at the beach,
       or hanging out with my friends.
     </p>
+
+    <div class="stats">
+      {% for stat in site.data.stats %}
+      <div class="stats__item">
+        <div class="stats__value">{{stat.value}}</div>
+        <div class="stats__label">{{stat.label}}</div>
+      </div>
+      {% endfor %}
+    </div>
   </div>
 </section>

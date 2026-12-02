@@ -19,6 +19,11 @@
     - thing: Amazon DynamoDB
 
 - name: Oracle Database@AWS Launch
+  card: 1
+  stat: "On time"
+  stat_label: new service, launched
+  summary: >-
+    Built a new service from scratch for the VPC Lattice side of the launch.
   team: AWS VPC Lattice
   time: 2025
   url: https://docs.aws.amazon.com/odb/latest/UserGuide/what-is-odb.html
@@ -34,6 +39,11 @@
     - thing: Infrastructure as Code
 
 - name: Automated Region Expansion
+  card: 2
+  stat: "10+"
+  stat_label: AWS Regions
+  summary: >-
+    Made launching the service in a new AWS Region a zero-touch process.
   team: AWS VPC Lattice
   time: 2025
   description: >-
@@ -74,6 +84,11 @@
     - thing: Testing
 
 - name: Fraud Data Platform
+  card: 3
+  stat: "~30"
+  stat_label: engineers build on my patterns
+  summary: >-
+    The GraphQL platform that fraud engineers, data scientists and ML models use for account signals.
   team: AWS Fraud Prevention
   time: 2022 - 2025
   description: >-
@@ -90,6 +105,11 @@
     - thing: AWS Fargate
 
 - name: Faster Sign-up Risk Checks
+  card: 4
+  stat: "-45%"
+  stat_label: median latency
+  summary: >-
+    Real-time risk checks during AWS sign-up, made faster with caching and connection fixes.
   team: AWS Fraud Prevention
   time: 2024
   description: >-
