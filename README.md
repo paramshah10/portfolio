@@ -4,6 +4,7 @@ My personal website built with Jekyll.
 
 ## Dependencies
 
+- [Node.js](https://nodejs.org/) 20.19 or newer
 - [Gulp](https://gulpjs.com/)
 
 ## Getting Started

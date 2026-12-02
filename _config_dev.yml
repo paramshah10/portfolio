@@ -29,6 +29,7 @@ exclude:
   - 'node_modules'
   - 'build'
   - 'gulpfile.js'
+  - 'eslint.config.js'
   - 'package.json'
 
 keep_files:

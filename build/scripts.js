@@ -1,4 +1,6 @@
-const eslint = require('gulp-eslint');
+// gulp-eslint is unmaintained (stuck on ESLint 6); gulp-eslint-new is its
+// maintained fork. It picks up eslint.config.js (flat config) automatically.
+const eslint = require('gulp-eslint-new');
 const uglify = require('gulp-uglify');
 
 const jsPath = '_scripts/*.js';
@@ -9,11 +11,7 @@ module.exports = gulp => {
     return (
       gulp
         .src(jsPath)
-        .pipe(
-          eslint({
-            useEslintrc: true,
-          })
-        )
+        .pipe(eslint())
         .pipe(eslint.format())
         // .pipe(uglify())
         .pipe(gulp.dest(destPath))

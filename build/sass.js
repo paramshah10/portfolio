@@ -1,5 +1,8 @@
-const sass = require('gulp-sass');
-const prefix = require('gulp-autoprefixer');
+// gulp-sass 5+ no longer bundles a compiler; pass in Dart Sass explicitly.
+const sass = require('gulp-sass')(require('sass'));
+// gulp-autoprefixer 9+ is ESM-only. Node >=20.19 can require() it, which
+// returns the module namespace, so the plugin is on `.default`.
+const prefix = require('gulp-autoprefixer').default;
 const cleanCSS = require('gulp-clean-css');
 
 const scssPath = '_scss/*.scss';
@@ -10,9 +13,11 @@ module.exports = gulp => {
     return gulp
       .src(scssPath)
       .pipe(
+        // gulp-sass 6 uses the modern Sass API: `includePaths` became
+        // `loadPaths` and `outputStyle` became `style`.
         sass({
-          includePaths: ['scss'],
-          outputStyle: 'expanded',
+          loadPaths: ['scss'],
+          style: 'expanded',
         })
       )
       .pipe(
