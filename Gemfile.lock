@@ -13,14 +13,10 @@ GEM
       eventmachine (>= 0.12.9)
       http_parser.rb (~> 0)
     eventmachine (1.2.7)
-    eventmachine (1.2.7-x64-mingw32)
     execjs (2.10.2)
       json (>= 2)
     ffi (1.17.4)
     forwardable-extended (2.6.0)
-    google-protobuf (4.36.2)
-      bigdecimal
-      rake (~> 13.3)
     google-protobuf (4.36.2-x86_64-linux-gnu)
       bigdecimal
       rake (~> 13.3)
@@ -85,9 +81,6 @@ GEM
     safe_yaml (1.0.5)
     sass (3.7.4)
       sass-listen (~> 4.0.0)
-    sass-embedded (1.108.2)
-      google-protobuf (~> 4.31)
-      rake (~> 13.3)
     sass-embedded (1.108.2-x86_64-linux-gnu)
       google-protobuf (~> 4.31)
     sass-listen (4.0.0)
@@ -101,7 +94,6 @@ GEM
     webrick (1.9.2)
 
 PLATFORMS
-  x64-mingw32
   x86_64-linux
 
 DEPENDENCIES

@@ -42,6 +42,11 @@ module.exports = gulp => {
         server: {
           baseDir: '_site',
         },
+        // Bind to loopback only so the dev server isn't reachable from the
+        // network; reach it from another machine with an SSH or IDE port forward.
+        listen: 'localhost',
+        // The browser-sync control panel (port 3001) isn't needed.
+        ui: false,
       });
 
       gulp.watch(scssPath, gulp.series(['sass', reloadBrowser]));

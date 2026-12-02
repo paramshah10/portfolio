@@ -9,7 +9,7 @@
   "homepage": "paramshah.net",
   "main": "gulpfile.js",
   "scripts": {
-    "start": "gulp serve --watch",
+    "start": "gulp serve",
     "build": "gulp build",
     "shorten": "netlify-shortener"
   },
