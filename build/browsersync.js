@@ -1,7 +1,18 @@
 const browserSync = require('browser-sync').create();
 const cp = require('child_process');
 
-const jekyll = process.platform === 'win32' ? 'jekyll.bat' : 'jekyll';
+// Run Jekyll through Bundler instead of relying on a `jekyll` binstub on PATH.
+// Netlify installs gems with the Bundler version in Gemfile.lock, and
+// Bundler 4 dropped the `--binstubs` install option Netlify used to put
+// `jekyll` on PATH, so a bare `jekyll` fails there with `spawn jekyll ENOENT`.
+const bundle = process.platform === 'win32' ? 'bundle.bat' : 'bundle';
+const jekyll = (args, done) =>
+  cp
+    .spawn(bundle, ['exec', 'jekyll', ...args], { stdio: 'inherit' })
+    .on('error', done)
+    .on('close', (code) =>
+      done(code ? new Error(`jekyll exited with ${code}`) : undefined)
+    );
 
 const scssPath = '_scss/**/*.scss';
 const jsPath = '_scripts/*.js';
@@ -13,24 +24,18 @@ const templatePath = [
   '_posts/*',
 ];
 
-module.exports = gulp => {
-  const reloadBrowser = done => {
+module.exports = (gulp) => {
+  const reloadBrowser = (done) => {
     browserSync.reload();
     done();
   };
   // run `jekyll build`
-  gulp.task('jekyll-build', done => {
-    return cp.spawn(jekyll, ['build'], { stdio: 'inherit' }).on('close', done);
-  });
+  gulp.task('jekyll-build', (done) => jekyll(['build'], done));
 
   // run `jekyll build` with _config_dev.yml
-  gulp.task('jekyll-dev', done => {
-    return cp
-      .spawn(jekyll, ['build', '--config', '_config.yml,_config_dev.yml'], {
-        stdio: 'inherit',
-      })
-      .on('close', done);
-  });
+  gulp.task('jekyll-dev', (done) =>
+    jekyll(['build', '--config', '_config.yml,_config_dev.yml'], done)
+  );
 
   // Rebuild Jekyll then reload the page
   gulp.task('jekyll-rebuild', gulp.series(['jekyll-dev', reloadBrowser]));
