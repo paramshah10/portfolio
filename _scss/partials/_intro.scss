@@ -44,8 +44,10 @@
     margin: 0;
   }
 
-  // Pill version of the pulsing status light.
-  &__status {
+  // Pill version of the pulsing status light. Doubled class so it beats the
+  // `.status { margin-top: 70px }` rule in _employment-status.scss, which
+  // loads later and would otherwise push the whole text block off centre.
+  &__status.status {
     align-self: flex-start;
     margin-top: 0;
     padding: 4px 16px 4px 6px;
@@ -63,25 +65,29 @@
 
   &__portrait {
     margin: 0;
-    align-self: end;
+    // Centre on the text block at any window height. The bottom of the photo
+    // fades out, so its visible centre sits ~4% above the image's own centre;
+    // nudge it down by that much so head-and-shoulders line up with the text.
+    align-self: center;
+    transform: translateY(4%);
+    @include little-desktop {
+      transform: none;
+    }
     @include little-desktop {
       order: -1;
       width: 260px;
       max-width: 70%;
       // The bottom third of the image is faded to transparent; let the text
       // start inside that area instead of leaving an empty band.
-      margin-bottom: -90px;
+      margin-bottom: -70px;
     }
     img {
       display: block;
       width: 100%;
-      // Fade the bottom and both sides so the photo's crop edges never show.
-      -webkit-mask-image: linear-gradient(#000 55%, transparent 92%),
-        linear-gradient(to right, transparent 2%, #000 20%, #000 80%, transparent 98%);
-      -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(#000 55%, transparent 92%),
-        linear-gradient(to right, transparent 2%, #000 20%, #000 80%, transparent 98%);
-      mask-composite: intersect;
+      // The bottom and side fade is baked into portrait.webp's alpha channel.
+      // A CSS mask-image did the same, but under the fractional-pixel
+      // translateY above it let one row of the photo's bottom edge through
+      // as a faint line.
     }
   }
 
