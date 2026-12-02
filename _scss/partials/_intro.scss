@@ -13,6 +13,8 @@
     height: auto;
     min-height: 100vh;
     row-gap: 20px;
+    // Pack the portrait and text at the top instead of stretching the rows.
+    align-content: start;
   }
   @include weird-medium {
     padding: 120px 70px;
@@ -24,14 +26,22 @@
     padding: 70px 50px;
   }
 
+  // v2.1: one tight, vertically centred text block instead of spreading the
+  // four lines over the full screen height.
   &__text {
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 34px;
     @include little-desktop {
       justify-content: flex-start;
-      gap: 40px;
+      gap: 26px;
     }
+  }
+  &__hello,
+  &__tagline,
+  &__contact {
+    margin: 0;
   }
 
   // Pill version of the pulsing status light.
@@ -42,6 +52,10 @@
     border-radius: 999px;
     background: #f2f3f5;
     font-size: 0.9rem;
+    white-space: nowrap;
+    @include mobile {
+      font-size: 0.8rem;
+    }
     .status__message {
       margin-left: 8px;
     }
@@ -54,6 +68,9 @@
       order: -1;
       width: 260px;
       max-width: 70%;
+      // The bottom third of the image is faded to transparent; let the text
+      // start inside that area instead of leaving an empty band.
+      margin-bottom: -90px;
     }
     img {
       display: block;

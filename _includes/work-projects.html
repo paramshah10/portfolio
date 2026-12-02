@@ -21,26 +21,30 @@
       {% endfor %}
     </div>
 
-    <!-- Everything else keeps the original text-card list. -->
+    <!-- v2.1: everything else as compact bordered cards, two per row, using
+         the short `summary` and the original monospace tags. -->
     <div class="more-label">More from Amazon</div>
     {% assign rest = site.data.work-projects | where_exp: "p", "p.card == nil" %}
-    {% for project in rest %}
-    <div class="project">
-      <div class="project__name">
-        {% if project.url %}
-        <a href="{{project.url}}" target="_blank" class="arrow-link">{{project.name}}</a>
-        {% else %}
-        <span class="project__title">{{project.name}}</span>
-        {% endif %}
+    <div class="mini-cards">
+      {% for project in rest %}
+      <div class="project mini-card{% if project.now %} mini-card--now{% endif %}">
+        <div class="project__meta">{{project.team}} &middot; {{project.time}}</div>
+        <div class="mini-card__name">
+          {% if project.url %}
+          <a href="{{project.url}}" target="_blank" class="arrow-link">{{project.name}}</a>
+          {% else %}
+          {{project.name}}
+          {% endif %}
+          {% if project.now %}<span class="mini-card__now">Now</span>{% endif %}
+        </div>
+        <p>{{project.summary}}</p>
+        <div class="project__used">
+          {% for item in project.used limit: 4 %}
+          <span class="project__used__item">{{item.thing}}</span>
+          {% endfor %}
+        </div>
       </div>
-      <div class="project__meta">{{project.team}} &middot; {{project.time}}</div>
-      <p>{{project.description}}</p>
-      <div class="project__used">
-        {% for item in project.used %}
-        <span class="project__used__item">{{item.thing}}</span>
-        {% endfor %}
-      </div>
+      {% endfor %}
     </div>
-    {% endfor %}
   </div>
 </section>
