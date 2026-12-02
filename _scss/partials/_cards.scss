@@ -1,0 +1,401 @@
+// Card styles borrowed from the v1 redesign (rounded cards, stat numbers),
+// sized to fit the existing two-column section layout.
+$card-radius: 22px;
+$soft: #f4f5f7;
+
+// Stats strip under Background
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 40px;
+  @include phablet {
+    grid-template-columns: 1fr;
+  }
+  &__item {
+    background: $soft;
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  &__value {
+    font-size: 2rem;
+    line-height: 1;
+    color: $blue;
+    letter-spacing: -0.02em;
+  }
+  &__label {
+    margin-top: 8px;
+    font-size: 0.85rem;
+  }
+}
+
+// Featured work cards in Projects at Amazon
+.work-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 70px;
+  @include phablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.work-card {
+  position: relative;
+  border-radius: $card-radius;
+  padding: 22px;
+  min-height: 290px;
+  color: $white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  &__meta {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+  &__stat {
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-top: 14px;
+    small {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0;
+      opacity: 0.8;
+      margin-top: 6px;
+    }
+  }
+  &__name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  p {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    opacity: 0.85;
+    margin: 0 0 12px;
+  }
+  &__tags span {
+    display: inline-block;
+    margin: 3px 3px 0 0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  // One gradient per card, all anchored on the site's blue family.
+  &--1 { background: radial-gradient(120% 120% at 90% 0%, #4d8dff 0%, #0b4fd6 45%, #0a1f5c 100%); }
+  &--2 { background: radial-gradient(120% 120% at 90% 0%, #22c3c9 0%, #0d5b6b 45%, #071f2b 100%); }
+  &--3 { background: radial-gradient(120% 120% at 90% 0%, #8b7cff 0%, #3b2a9e 45%, #140d3a 100%); }
+  &--4 { background: radial-gradient(120% 120% at 90% 0%, #3fd08f 0%, #167048 45%, #062316 100%); }
+}
+
+.more-label {
+  font-family: 'Inconsolata', monospace;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: $grey;
+  margin-bottom: 30px;
+}
+
+// Contact card above the footer
+.contact-card {
+  background: $soft;
+  border-radius: $card-radius;
+  padding: 40px;
+  @include mobile {
+    padding: 28px;
+  }
+  h3 {
+    font-size: 1.9rem;
+    font-weight: 300;
+    line-height: 1.2;
+    margin: 0 0 24px;
+    color: $black;
+    .muted {
+      color: $grey;
+    }
+  }
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .emoji-inline {
+    width: 30px;
+    height: 30px;
+    vertical-align: -4px;
+    margin-left: 4px;
+  }
+}
+
+.btn {
+  @include transition;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  &--dark {
+    background: $black;
+    color: $white !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+  &--light {
+    background: $white;
+    color: $black;
+    border: 1px solid #e3e4e8;
+    &:hover {
+      border-color: $blue;
+      color: $blue;
+    }
+  }
+}
+
+// ---- v2.1 ----
+
+// Amazon roles as a timeline: a thin blue rail with a dot per role.
+.timeline {
+  list-style: none;
+  margin: 0 0 50px;
+  padding: 0 0 0 26px;
+  border-left: 2px solid rgba($blue, 0.25);
+  &__item {
+    position: relative;
+    padding-bottom: 28px;
+    &:last-child {
+      padding-bottom: 0;
+    }
+    &:before {
+      content: '';
+      position: absolute;
+      left: -33px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: $white;
+      border: 2px solid $blue;
+    }
+    // Current role gets a filled dot.
+    &:first-child:before {
+      background: $blue;
+      box-shadow: 0 0 0 5px rgba($blue, 0.18);
+    }
+  }
+}
+
+// Roles before Amazon: compact two-column grid.
+.earlier {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 30px;
+  margin-bottom: 50px;
+  @include phablet {
+    grid-template-columns: 1fr;
+  }
+  &__company {
+    font-weight: 700;
+  }
+  &__position {
+    font-size: 0.9rem;
+  }
+  .job__time {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.8rem;
+    color: $grey;
+  }
+}
+
+// "More from Amazon": compact bordered cards, two per row.
+.mini-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  @include phablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.work-projects .project.mini-card {
+  max-width: none;
+  margin-bottom: 0;
+}
+
+.mini-card {
+  border: 1px solid #e6e7eb;
+  border-radius: 18px;
+  padding: 18px 20px;
+  .project__meta {
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+  }
+  &__name {
+    font-weight: 700;
+    margin-bottom: 8px;
+    .arrow-link:after {
+      margin-left: 8px;
+    }
+  }
+  &__now {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba($green, 0.45);
+    color: #2f5d13;
+    font-size: 0.7rem;
+    font-weight: 700;
+    vertical-align: 2px;
+  }
+  p {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    margin: 0 0 12px;
+  }
+  &--now {
+    border-color: rgba($blue, 0.45);
+  }
+}
+
+// College featured projects: 2x2 grid of image cards.
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 14px;
+  @include phablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fcard {
+  &__pic {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    height: 210px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: $soft;
+    margin-bottom: 14px;
+    &--wide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+    }
+    // Phone frames are drawn on white, so keep a light panel in both themes.
+    &--phones {
+      background: #eef0f4;
+      gap: 0;
+      img {
+        height: 175px;
+        width: auto;
+        mix-blend-mode: multiply;
+        // Each screenshot has white padding around the phone; overlap the
+        // padding so all three phones fit the card.
+        margin: 0 -18px;
+      }
+    }
+    &--screens {
+      background: #efe9dc;
+      img {
+        height: 165px;
+        width: auto;
+        border-radius: 10px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+      }
+    }
+  }
+  &__name {
+    font-weight: 700;
+  }
+  p {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    margin: 6px 0 0;
+  }
+}
+
+// College "other projects" in two columns.
+.college-projects .other-projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 30px;
+  margin-top: 70px;
+  @include phablet {
+    grid-template-columns: 1fr;
+  }
+  .project {
+    max-width: none;
+    margin-bottom: 40px;
+  }
+}
+
+body.night {
+  .timeline__item:before {
+    background: $night;
+  }
+  .timeline__item:first-child:before {
+    background: $blue;
+  }
+  .mini-card {
+    border-color: #2b3246;
+  }
+  .mini-card--now {
+    border-color: rgba($blue, 0.6);
+  }
+  .mini-card__now {
+    color: $green;
+    background: rgba($green, 0.15);
+  }
+  .fcard__pic--wide {
+    background: #1f2535;
+  }
+}
+
+// Long project names must wrap on phones (.arrow-link is nowrap by default).
+.work-projects .arrow-link,
+.other-projects .arrow-link {
+  white-space: normal;
+}
+
+// Night mode for the new pieces
+body.night {
+  .intro__status,
+  .stats__item,
+  .contact-card {
+    background: #1f2535;
+  }
+  .intro .muted,
+  .contact-card h3 .muted {
+    color: #7c8197;
+  }
+  .contact-card h3 {
+    color: $off-white;
+  }
+  .btn--dark {
+    background: $off-white;
+    color: $night !important;
+  }
+  .btn--light {
+    background: transparent;
+    color: $off-white;
+    border-color: #39405a;
+  }
+}

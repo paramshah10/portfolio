@@ -1,0 +1,8 @@
+# Headline numbers shown under the Background section. Keep these to figures
+# that are already public on the site (see work-projects.yml).
+- value: 4+
+  label: years at Amazon
+- value: 10+
+  label: AWS Regions launched
+- value: 15
+  label: engineers mentored and reviewed

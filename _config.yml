@@ -30,6 +30,7 @@ exclude:
   - 'build'
   - 'gulpfile.js'
   - 'eslint.config.js'
+  - 'mise.local.toml'
   - 'package.json'
 
 keep_files:

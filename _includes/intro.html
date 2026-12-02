@@ -1,18 +1,34 @@
 <header class="intro">
-  <h1 class="intro__hello">Hello!
-    <span class="emoji wave-hand animated"></span>
-  </h1>
+  <div class="intro__text">
+    <!-- Reuses the pulsing status light from employment-status.html. -->
+    <div class="status intro__status">
+      <div class="status__light">
+        <div class="status__light__ring"></div>
+        <div class="status__light__led"></div>
+      </div>
+      <div class="status__message">Software Engineer II at Amazon</div>
+    </div>
 
-  <h2 class="intro__tagline">I'm
-    <span class="name">Param Shah</span>, a software engineer at Amazon building large-scale distributed systems on AWS.
-    <span class="emoji technologist"></span>
-  </h2>
+    <h1 class="intro__hello">Hello!
+      <span class="emoji wave-hand animated"></span>
+    </h1>
 
-  <h3 class="intro__contact">
-    <span>Get in touch </span>
-    <span class="emoji pointer"></span>
-    <span>
-      <a href="mailto:{{ site.email }}" target="_blank" class="highlight-link">{{ site.email }}</a>
-    </span>
-  </h3>
+    <h2 class="intro__tagline">I'm
+      <span class="name">Param Shah</span>, a software engineer at Amazon
+      <span class="muted">building large-scale distributed systems on AWS.</span>
+      <span class="emoji technologist"></span>
+    </h2>
+
+    <h3 class="intro__contact">
+      <span>Get in touch </span>
+      <span class="emoji pointer"></span>
+      <span>
+        <a href="mailto:{{ site.email }}" target="_blank" class="highlight-link">{{ site.email }}</a>
+      </span>
+    </h3>
+  </div>
+
+  <figure class="intro__portrait">
+    <img src="{{site.baseurl}}/img/portrait.webp" alt="Param Shah">
+  </figure>
 </header>

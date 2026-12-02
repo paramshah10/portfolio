@@ -1,9 +1,10 @@
 <section class="section experience">
   <div class="section__title">Experience</div>
   <div class="section__content">
-    <div class="jobs">
-      {% for job in site.data.experience %}
-      <div class="job">
+    <!-- v2.1: Amazon roles as a timeline, earlier roles as a compact grid. -->
+    <ol class="timeline">
+      {% for job in site.data.experience %}{% if job.company == "Amazon" %}
+      <li class="timeline__item">
         <div class="time-place">
           <div class="job__company">
             <a href="{{job.url}}" target="_blank">{{job.company}}</a>
@@ -12,8 +13,19 @@
           <div class="job__time">{{job.time}}</div>
         </div>
         <div class="job__position">{{job.position}}</div>
+      </li>
+      {% endif %}{% endfor %}
+    </ol>
+
+    <div class="more-label">Before Amazon</div>
+    <div class="earlier">
+      {% for job in site.data.experience %}{% unless job.company == "Amazon" %}
+      <div class="earlier__item">
+        <a class="earlier__company" href="{{job.url}}" target="_blank">{{job.company}}</a>
+        <div class="earlier__position">{{job.position}}</div>
+        <div class="job__time">{{job.time}}</div>
       </div>
-      {% endfor %}
+      {% endunless %}{% endfor %}
     </div>
 
     <a href="{{site.resume}}" target="_blank" class="arrow-link">View My Resume</a>

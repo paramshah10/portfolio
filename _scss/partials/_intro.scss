@@ -1,19 +1,92 @@
 .intro {
   padding: 120px 100px;
   height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
+  min-height: 680px;
+  // Text on the left, cut-out portrait on the right.
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  column-gap: 40px;
   max-width: 1440px;
   margin: 0 auto;
+  @include little-desktop {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 100vh;
+    row-gap: 20px;
+    // Pack the portrait and text at the top instead of stretching the rows.
+    align-content: start;
+  }
   @include weird-medium {
     padding: 120px 70px;
   }
   @include phablet {
-    padding: 120px 50px;
+    padding: 100px 50px 70px;
   }
   @include mobile {
     padding: 70px 50px;
+  }
+
+  // v2.1: one tight, vertically centred text block instead of spreading the
+  // four lines over the full screen height.
+  &__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 34px;
+    @include little-desktop {
+      justify-content: flex-start;
+      gap: 26px;
+    }
+  }
+  &__hello,
+  &__tagline,
+  &__contact {
+    margin: 0;
+  }
+
+  // Pill version of the pulsing status light.
+  &__status {
+    align-self: flex-start;
+    margin-top: 0;
+    padding: 4px 16px 4px 6px;
+    border-radius: 999px;
+    background: #f2f3f5;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    @include mobile {
+      font-size: 0.8rem;
+    }
+    .status__message {
+      margin-left: 8px;
+    }
+  }
+
+  &__portrait {
+    margin: 0;
+    align-self: end;
+    @include little-desktop {
+      order: -1;
+      width: 260px;
+      max-width: 70%;
+      // The bottom third of the image is faded to transparent; let the text
+      // start inside that area instead of leaving an empty band.
+      margin-bottom: -90px;
+    }
+    img {
+      display: block;
+      width: 100%;
+      // Fade the bottom and both sides so the photo's crop edges never show.
+      -webkit-mask-image: linear-gradient(#000 55%, transparent 92%),
+        linear-gradient(to right, transparent 2%, #000 20%, #000 80%, transparent 98%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(#000 55%, transparent 92%),
+        linear-gradient(to right, transparent 2%, #000 20%, #000 80%, transparent 98%);
+      mask-composite: intersect;
+    }
+  }
+
+  .muted {
+    color: $grey;
   }
 
   &__hello, &__tagline {
