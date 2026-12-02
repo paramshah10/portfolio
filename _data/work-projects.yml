@@ -1,0 +1,128 @@
+# Public-safe summaries of work at Amazon. Keep these at the level of what is
+# publicly launched or documented: no internal service names, revenue, traffic
+# volumes or fraud-detection specifics.
+
+- name: Subscriptions Payments Platform
+  team: Global Payments Tech
+  time: 2026 - Present
+  description: >-
+    Working on the platform behind Amazon's recurring payments and subscriptions.
+    I bring the infrastructure practices from my years at AWS to the team's
+    services, including tested infrastructure as code, safer deployment pipelines,
+    and better alarms and monitoring.
+  used:
+    - thing: Java
+    - thing: TypeScript
+    - thing: AWS CDK
+    - thing: AWS Lambda
+    - thing: Amazon ECS
+    - thing: Amazon DynamoDB
+
+- name: Oracle Database@AWS Launch
+  team: AWS VPC Lattice
+  time: 2025
+  url: https://docs.aws.amazon.com/odb/latest/UserGuide/what-is-odb.html
+  description: >-
+    Built a new service from scratch for the VPC Lattice side of the Oracle
+    Database@AWS launch, which uses VPC Lattice to reach AWS services such as
+    Amazon S3. I set up the CI/CD pipelines, AWS accounts and infrastructure as
+    code, then built, deployed and monitored the service through an on-time launch.
+  used:
+    - thing: Amazon VPC Lattice
+    - thing: AWS CDK
+    - thing: CI/CD
+    - thing: Infrastructure as Code
+
+- name: Automated Region Expansion
+  team: AWS VPC Lattice
+  time: 2025
+  description: >-
+    Made launching the service in a new AWS Region a zero-touch process. I onboarded
+    it to region build automation and worked with partner teams to automate limit
+    increases, which took the service to more than 10 Regions with little manual work.
+  used:
+    - thing: AWS CDK
+    - thing: CI/CD
+    - thing: Automation
+
+- name: Custom Domain Names for Resource Configurations
+  team: AWS VPC Lattice
+  time: 2025
+  url: https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-configuration.html
+  description: >-
+    Helped deliver custom domain names for VPC Lattice resource configurations,
+    where VPC Lattice creates and manages Amazon Route 53 private hosted zones in
+    the consumer's VPC. I worked on the workflow that provisions the hosted zones
+    and DNS records.
+  used:
+    - thing: Amazon Route 53
+    - thing: Amazon SQS
+    - thing: DNS
+
+- name: Deployment Streams and Infrastructure Testing
+  team: AWS VPC Lattice
+  time: 2025
+  description: >-
+    Restructured the team's deployment pipelines into independent deployment
+    streams to make them simpler and faster, and introduced CDK snapshot testing
+    so infrastructure changes get unit tests. The snapshot tests caught several
+    bugs before they reached production.
+  used:
+    - thing: AWS CDK
+    - thing: TypeScript
+    - thing: CI/CD
+    - thing: Testing
+
+- name: Fraud Data Platform
+  team: AWS Fraud Prevention
+  time: 2022 - 2025
+  description: >-
+    A core contributor to the GraphQL data platform that AWS Fraud Prevention's
+    engineers, data scientists and ML models use to look up account signals. I built
+    the patterns that about 30 engineers now use to add data sources, added more than
+    40 utility resolvers so data scientists could build queries without code changes,
+    and kept the service stable as its traffic grew by more than two orders of
+    magnitude. I was also the main reviewer for 15 engineers contributing from other teams.
+  used:
+    - thing: GraphQL
+    - thing: Node.js
+    - thing: Amazon ECS
+    - thing: AWS Fargate
+
+- name: Faster Sign-up Risk Checks
+  team: AWS Fraud Prevention
+  time: 2024
+  description: >-
+    Co-led a project that evaluates risk in real time during AWS account sign-up.
+    Local and remote caching cut median (P50) latency by 45%, and connection-level
+    fixes removed 75% of latency spikes.
+  used:
+    - thing: Node.js
+    - thing: GraphQL
+    - thing: Caching
+    - thing: Performance Tuning
+
+- name: Account Relationship Signals
+  team: AWS Fraud Prevention
+  time: 2025
+  description: >-
+    Built real-time signals that connect related AWS accounts, which fraud and bot
+    detection models use to stop bad actors at sign-up. These signals helped protect
+    the credits in the new AWS Free Tier from abuse.
+  used:
+    - thing: GraphQL
+    - thing: Graph Data
+    - thing: Machine Learning Features
+
+- name: Fraud Investigation Console
+  team: AWS Fraud Prevention
+  time: 2024
+  description: >-
+    Built the foundations of an internal investigation console, from its pipeline
+    through the frontend, backend and API layers, and led its security review and
+    penetration test. I also built a GraphQL sandbox that data scientists use to write
+    and test their own queries without an engineer's help.
+  used:
+    - thing: GraphQL
+    - thing: AWS CDK
+    - thing: Full Stack

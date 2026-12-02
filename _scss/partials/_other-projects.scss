@@ -1,8 +1,19 @@
-.other-projects {
+// Text-only project cards, shared by the college "other projects" list and
+// the Projects at Amazon section.
+.other-projects,
+.work-projects {
   .project {
     max-width: 600px;
     margin-bottom: 50px;
     &__name {
+      margin-bottom: 10px;
+    }
+    &__title {
+      font-weight: 700;
+    }
+    &__meta {
+      font-family: 'Inconsolata', monospace;
+      font-size: 0.8rem;
       margin-bottom: 10px;
     }
     p {
@@ -27,4 +38,9 @@
       }
     }
   }
+}
+
+// Space between the featured college projects and the list that follows them.
+.college-projects .other-projects {
+  margin-top: 100px;
 }

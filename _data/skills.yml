@@ -1,26 +1,32 @@
 languages:
-  - item: JavaScript/Typescript
+  - item: Java
+  - item: TypeScript
+  - item: JavaScript
   - item: Python
-  - item: C/++
-  - item: HTML/CSS
+  - item: GraphQL
 
 frameworks:
-  - item: React
-  - item: React Native
-  - item: Flask
   - item: Node.js
-  - item: Express.js
+  - item: Netty
+  - item: React
+  - item: JUnit
+  - item: Jest
 
-tools:
-  - item: AWS
+aws:
   - item: AWS CDK
-  - item: Google Firebase
-  - item: Bash
-  - item: Git & Github
-  - item: Agile
+  - item: CloudFormation
+  - item: Lambda
+  - item: ECS & Fargate
+  - item: DynamoDB
+  - item: SQS
+  - item: Route 53
+  - item: VPC Lattice
+  - item: CloudWatch
 
-ds-ml:
-  - item: TensorFlow
-  - item: Pandas
-  - item: Scikit-learn
-  - item: Numpy
+practices:
+  - item: Distributed Systems
+  - item: CI/CD Pipelines
+  - item: Infrastructure as Code
+  - item: Observability & Alarming
+  - item: Performance Tuning
+  - item: Code Review & Mentoring

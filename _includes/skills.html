@@ -20,18 +20,18 @@
         </ul>
       </div>
       <div class="skillz__category">
-        <div class="skillz__category__label">Tools</div>
+        <div class="skillz__category__label">AWS</div>
         <ul>
-          {% for tool in site.data.skills.tools %}
-          <li class="skillz__category__item">{{tool.item}}</li>
+          {% for service in site.data.skills.aws %}
+          <li class="skillz__category__item">{{service.item}}</li>
           {% endfor %}
         </ul>
       </div>
       <div class="skillz__category">
-        <div class="skillz__category__label">ML/Data Science</div>
+        <div class="skillz__category__label">Practices</div>
         <ul>
-          {% for thing in site.data.skills.ds-ml %}
-          <li class="skillz__category__item">{{thing.item}}</li>
+          {% for practice in site.data.skills.practices %}
+          <li class="skillz__category__item">{{practice.item}}</li>
           {% endfor %}
         </ul>
       </div>
