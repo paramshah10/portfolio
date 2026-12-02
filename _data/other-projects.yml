@@ -21,7 +21,7 @@
 - name: UCLA Research Satellite (URSa)
   url: https://bruinspace.com/projects/rapid.html
   code: https://bruinspace.com/projects/rapid.html
-  description: URSa is a high powered spacecraft bus developed by BruinSpace at UCLA. As a lead software engineer, my team and I am responsible for building the onboard flight computer with embedded systems software.
+  description: URSa is a high powered spacecraft bus developed by BruinSpace at UCLA. As a lead software engineer, my team and I were responsible for building the onboard flight computer with embedded systems software.
   used:
     - thing: C/C++
     - thing: Python

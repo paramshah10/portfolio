@@ -1,16 +1,16 @@
 # Site settings
 name: Param Shah
 title: Param Shah
-description: Sophomore at UCLA majoring in Computer Science
+description: Software Development Engineer at Amazon
 url: https://paramshah.net
 baseurl: ''
-email: paramshah@g.ucla.edu
+email: paramshah09@gmail.com
 cover: https://paramshah.net/img/og.png
 logo: https://paramshah.net/img/emojis/technologist.png
 resume: https://paramshah.net/resume.pdf
 social:
   - title: email
-    url: mailto:paramshah@g.ucla.edu
+    url: mailto:paramshah09@gmail.com
   - title: instagram
     url: https://instagram.com/_param_shah
   - title: github

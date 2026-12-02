@@ -7,6 +7,7 @@
         <div class="time-place">
           <div class="job__company">
             <a href="{{job.url}}" target="_blank">{{job.company}}</a>
+            {% if job.team %}<span class="job__team">&middot; {{job.team}}</span>{% endif %}
           </div>
           <div class="job__time">{{job.time}}</div>
         </div>

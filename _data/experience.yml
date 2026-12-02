@@ -1,6 +1,26 @@
 - company: Amazon
+  team: Global Payments Tech
   url: https://www.aboutamazon.com/
-  position: Incoming Software Development Engineer I (SDE I)
+  time: February 2026 - Present
+  position: Software Development Engineer II (SDE II)
+
+- company: Amazon
+  team: AWS VPC Lattice
+  url: https://www.aboutamazon.com/
+  time: April 2025 - February 2026
+  position: Software Development Engineer II (SDE II)
+
+- company: Amazon
+  team: AWS Fraud Prevention
+  url: https://www.aboutamazon.com/
+  time: September 2022 - April 2025
+  position: Software Development Engineer II (SDE II), promoted from SDE I
+
+- company: Amazon
+  team: Delivery Experience
+  url: https://www.aboutamazon.com/
+  time: March 2022 - September 2022
+  position: Software Development Engineer I (SDE I)
 
 - company: Elio
   url: http://elio.earth/
@@ -8,6 +28,7 @@
   position: Lead Software Engineer
 
 - company: Amazon
+  team: Delivery Experience
   url: https://www.aboutamazon.com/
   time: June 2021 - September 2021
   position: Software Development Engineer (SDE) Intern
